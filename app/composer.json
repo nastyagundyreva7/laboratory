@@ -36,7 +36,7 @@
   },
   "require-dev": {
     "phpunit/phpunit": "^11.5",
-    "symfony/test-pack": "^2.2",
+    "symfony/test-pack": "^1.2",
     "symfony/maker-bundle": "^1.62",
     "doctrine/doctrine-fixtures-bundle": "^4.0"
   },
@@ -86,5 +86,6 @@
       "allow-contrib": true,
       "require": "7.4.*"
     }
-  }
+  },
+  "description": "RUDCOIN — учебное веб-приложение цифровой экосистемы РУДН для 12 лабораторных работ"
 }
