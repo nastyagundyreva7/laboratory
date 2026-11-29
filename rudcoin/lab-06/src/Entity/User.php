@@ -9,7 +9,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 class User implements UserInterface, PasswordAuthenticatedUserInterface {
  #[ORM\Id, ORM\GeneratedValue, ORM\Column] private ?int $id=null;
  #[ORM\Column(length:180, unique:true)] private string $email;
- #[ORM\Column] private string $password;
+ #[ORM\Column] private string $password = '';
  #[ORM\Column(type:'json')] private array $roles=['ROLE_USER'];
  #[ORM\Column(length:120)] private string $fullName;
  #[ORM\Column(options:['default'=>true])] private bool $active=true;
