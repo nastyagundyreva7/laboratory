@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);
+namespace App\Controller;
+use App\Service\ProfitabilityService;use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;use Symfony\Component\HttpFoundation\Request;use Symfony\Component\HttpFoundation\Response;use Symfony\Component\Routing\Attribute\Route;use Symfony\Component\Security\Http\Attribute\IsGranted;
+final class ManagementController extends AbstractController { #[Route('/management/discount-simulator',name:'management_simulator',methods:['GET','POST'])] #[IsGranted('ROLE_MANAGER')] public function simulator(Request $request,ProfitabilityService $service):Response {$result=null;if($request->isMethod('POST')){try{$result=$service->compare((int)$request->request->get('volume'),(int)$request->request->get('price'),(int)$request->request->get('cost'),(int)$request->request->get('discount'));}catch(\InvalidArgumentException $e){$this->addFlash('error',$e->getMessage());}}return $this->render('management/simulator.html.twig',['result'=>$result]);} }

@@ -1,0 +1,90 @@
+{
+  "name": "rudn/rudcoin-campus",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "ext-ctype": "*",
+    "ext-iconv": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-fileinfo": "*",
+    "ext-gd": "*",
+    "symfony/console": "7.4.*",
+    "symfony/dotenv": "7.4.*",
+    "symfony/flex": "^2",
+    "symfony/framework-bundle": "7.4.*",
+    "symfony/runtime": "7.4.*",
+    "symfony/yaml": "7.4.*",
+    "symfony/twig-bundle": "7.4.*",
+    "twig/extra-bundle": "^3.0",
+    "twig/twig": "^3.0",
+    "symfony/orm-pack": "^2.4",
+    "doctrine/doctrine-bundle": "^2.13",
+    "doctrine/doctrine-migrations-bundle": "^3.4",
+    "symfony/form": "7.4.*",
+    "symfony/validator": "7.4.*",
+    "symfony/security-bundle": "7.4.*",
+    "symfony/serializer": "7.4.*",
+    "symfony/asset": "7.4.*",
+    "symfony/uid": "7.4.*",
+    "symfony/monolog-bundle": "^3.10",
+    "league/flysystem-bundle": "^3.0",
+    "friendsofsymfony/rest-bundle": "^3.8",
+    "nelmio/api-doc-bundle": "^5.0",
+    "symfony/property-access": "7.4.*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5",
+    "symfony/test-pack": "^2.2",
+    "symfony/maker-bundle": "^1.62",
+    "doctrine/doctrine-fixtures-bundle": "^4.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "App\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "auto-scripts": {
+      "cache:clear": "symfony-cmd",
+      "assets:install %PUBLIC_DIR%": "symfony-cmd"
+    },
+    "check": [
+      "@validate",
+      "@audit",
+      "@lint-yaml",
+      "@lint-twig",
+      "@schema",
+      "@test"
+    ],
+    "validate": "composer validate --strict",
+    "audit": "composer audit",
+    "lint-yaml": "php bin/console lint:yaml config",
+    "lint-twig": "php bin/console lint:twig templates",
+    "schema": "php bin/console doctrine:schema:validate",
+    "test": "php bin/phpunit"
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true,
+      "symfony/flex": true,
+      "symfony/runtime": true
+    },
+    "sort-packages": true,
+    "preferred-install": {
+      "*": "dist"
+    }
+  },
+  "extra": {
+    "symfony": {
+      "allow-contrib": true,
+      "require": "7.4.*"
+    }
+  }
+}

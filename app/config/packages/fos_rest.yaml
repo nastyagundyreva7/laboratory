@@ -1,0 +1,4 @@
+fos_rest:
+ format_listener: { rules: [{path: '^/api', priorities: ['json'], fallback_format: json, prefer_extension: false}] }
+ exception: { enabled: true, exception_controller: 'fos_rest.exception.controller:showAction' }
+ view: { formats: {json: true}, mime_types: {json: ['application/json']} }

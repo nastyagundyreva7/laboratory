@@ -1,0 +1,12 @@
+Ожидаемые сервисы контейнера (сформировать фактический вывод после composer install):
+
+App\Service\CoinAwardCalculator
+App\Service\WalletService
+App\Service\ProfitabilityService
+App\Service\MediaStorage
+
+Команды:
+php bin/console debug:container
+php bin/console debug:container WalletService
+
+Фактический вывод Symfony не подменён заранее подготовленным текстом. После установки зависимостей сохраните stdout команд в этот файл.

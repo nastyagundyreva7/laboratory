@@ -1,0 +1,4 @@
+<?php
+declare(strict_types=1);
+namespace App\Service;
+final class ProfitabilityService { public function compare(int $volume,int $price,int $cost,int $discount):array {if($volume<0||$price<1||$cost<0||$cost>=$price||$discount<0||$discount>50)throw new \InvalidArgumentException('Проверьте параметры расчёта');$revenue=$volume*$price;$profit=$volume*($price-$cost);$discountedPrice=(int)round($price*(100-$discount)/100);$discountRevenue=$volume*$discountedPrice;$discountProfit=$volume*($discountedPrice-$cost);$required=($volume===0||$profit===0)?0:($discountProfit<=0?null:(int)ceil((($profit/($discountedPrice-$cost)/$volume)-1)*100));return ['revenue'=>$revenue,'profit'=>$profit,'margin'=>$revenue?round($profit/$revenue*100,2):0,'discountRevenue'=>$discountRevenue,'discountProfit'=>$discountProfit,'discountMargin'=>$discountRevenue?round($discountProfit/$discountRevenue*100,2):0,'requiredVolumeGrowthPercent'=>max(0,$required??0)];} }

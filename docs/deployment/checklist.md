@@ -1,0 +1,33 @@
+# Production checklist RUDCOIN
+
+- [ ] Release commit зафиксирован и доступен для rollback.
+- [ ] PHP 8.4+ и требуемые расширения установлены.
+- [ ] Composer 2 установлен.
+- [ ] `composer validate --strict` завершился с кодом 0.
+- [ ] `composer audit` проверен; advisories рассмотрены.
+- [ ] `composer install --no-dev --optimize-autoloader` выполнен.
+- [ ] `APP_ENV=prod` установлен.
+- [ ] `APP_DEBUG=0` установлен.
+- [ ] `APP_SECRET` создан и хранится вне Git.
+- [ ] `DATABASE_URL` хранится вне Git и указывает на production MySQL.
+- [ ] MySQL доступен с минимальными правами пользователя приложения.
+- [ ] Резервная копия БД создана и проверена.
+- [ ] Миграции проверены на копии production-схемы.
+- [ ] `doctrine:migrations:migrate --no-interaction` выполнен.
+- [ ] `doctrine:schema:validate` пройден.
+- [ ] `lint:yaml config` пройден.
+- [ ] `lint:twig templates` пройден.
+- [ ] PHPUnit пройден; deploy gate останавливает релиз при ошибке.
+- [ ] DocumentRoot указывает только на `app/public`.
+- [ ] `.env`, `src`, `config`, `vendor`, `var`, `tests` закрыты от HTTP.
+- [ ] Directory listing выключен.
+- [ ] PHP-FPM работает от отдельного системного пользователя.
+- [ ] `var/` и media storage доступны на запись только приложению.
+- [ ] Загруженные файлы не исполняются веб-сервером.
+- [ ] Ограничение размера upload согласовано на Nginx и Symfony.
+- [ ] HTTPS и secure session cookies настроены.
+- [ ] Логи не содержат паролей, DSN и access tokens.
+- [ ] `/health` отвечает без раскрытия внутренней конфигурации.
+- [ ] Проверены вход, роли, CSRF и доступ к чужому кошельку.
+- [ ] Проверены API и OpenAPI UI.
+- [ ] План rollback и резервная копия доступны дежурному.

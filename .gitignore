@@ -1,0 +1,12 @@
+/app/.env.local
+/app/.env.*.local
+/app/var/
+/app/vendor/
+/app/public/uploads/
+/plain-php/.env
+/plain-php/vendor/
+*.log
+.DS_Store
+Thumbs.db
+
+/app/.env

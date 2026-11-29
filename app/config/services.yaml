@@ -1,0 +1,15 @@
+parameters:
+ business.max_discount: 30
+services:
+ _defaults: {autowire: true, autoconfigure: true}
+ App\: {resource: '../src/', exclude: ['../src/DependencyInjection/', '../src/Entity/', '../src/Kernel.php']}
+
+ App\Service\RegularEventBonusPolicy:
+  tags: ['app.coin_bonus_policy']
+ App\Service\ResearchEventBonusPolicy:
+  tags: ['app.coin_bonus_policy']
+ App\Service\VolunteerEventBonusPolicy:
+  tags: ['app.coin_bonus_policy']
+ App\Service\CoinBonusPolicyResolver:
+  arguments:
+   $policies: !tagged_iterator app.coin_bonus_policy

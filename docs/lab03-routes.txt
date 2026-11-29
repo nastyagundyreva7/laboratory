@@ -1,0 +1,28 @@
+Ожидаемая карта маршрутов RUDCOIN (сформировать фактический вывод после composer install командой php bin/console debug:router)
+
+app_home                 GET       /
+app_health               GET       /health
+app_about                GET       /about (YAML route)
+api_info_php_config      GET       /api/info (PHP route config)
+app_login                GET|POST  /login
+app_register             GET|POST  /register
+app_dashboard            GET       /dashboard
+app_wallet               GET       /wallet
+privileges_index         GET       /privileges
+event_register           POST      /events/{id}/register
+event_confirm            POST      /admin/registrations/{id}/confirm
+student_index            GET       /students
+student_new              GET|POST  /students/new
+admin_users              GET       /admin/users
+api_events               GET       /api/events
+api_wallet               GET       /api/wallet
+api_privileges            GET       /api/privileges
+api_redemptions           POST      /api/redemptions
+api_award                 POST      /api/admin/award
+sandbox_ajax              GET       /sandbox/ajax
+management_simulator      GET|POST  /management/discount-simulator
+media_upload              POST      /media/upload
+media_show                GET       /media/{id}
+media_delete              DELETE    /media/{id}
+
+Этот файл — ожидаемая карта маршрутов, а не сохранённый stdout команды. После установки зависимостей обновите фактическим выводом.
