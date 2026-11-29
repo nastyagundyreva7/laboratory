@@ -17,8 +17,9 @@ PHP 8.2+, Composer 2, PDO SQLite:
 2. composer install
 3. php bin/console doctrine:database:create --if-not-exists
 4. php bin/console doctrine:schema:update --force (только для учебной БД)
-5. php bin/console debug:config security
-6. php bin/phpunit
-7. php -S 127.0.0.1:8000 -t public
+5. php bin/console app:create-demo-users — создать учётные записи для USER, SALES, MANAGER и ADMIN (пароль ChangeMe123!; смените его после входа)
+6. php bin/console debug:config security
+7. php bin/phpunit
+8. php -S 127.0.0.1:8000 -t public
 
 Публичная регистрация выдаёт только ROLE_USER. Привилегированные роли назначаются доверенным администратором. Для production используйте миграции вместо schema:update и настройте HTTPS/CSP. Команды Symfony/PHPUnit нужно выполнить локально: они не запускались в GitHub API-среде.
