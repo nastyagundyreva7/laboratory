@@ -5,8 +5,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 #[ORM\Entity]
-#[ORM\Table(name: 'app_user')]
-#[ORM\UniqueConstraint(name: 'uniq_user_email', columns: ['email'])]
+#[ORM\Table(name: 'app_user', uniqueConstraints: [new ORM\UniqueConstraint(name: 'uniq_user_email', columns: ['email'])])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface {
  #[ORM\Id, ORM\GeneratedValue, ORM\Column] private ?int $id=null;
  #[ORM\Column(length:180, unique:true)] private string $email;
