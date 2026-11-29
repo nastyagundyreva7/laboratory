@@ -1,13 +1,12 @@
 <?php
 declare(strict_types=1);
 namespace App\Tests\Unit;
-use App\Entity\SalesOrder;
-use App\Entity\User;
-use App\Security\SalesOrderVoter;
-use PHPUnit\Framework\TestCase;
-use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
+use App\Entity\SalesOrder;use App\Entity\User;use App\Security\SalesOrderVoter;use PHPUnit\Framework\TestCase;use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 final class SalesOrderVoterTest extends TestCase {
- public function testOwnerSalesCanViewAndEdit():void{$u=new User('sales@example.test','Sales');$u->setRoles(['ROLE_SALES']);$o=new SalesOrder($u,20);$t=new UsernamePasswordToken($u,'main',$u->getRoles());$v=new SalesOrderVoter();self::assertSame(1,$v->vote($t,$o,[SalesOrderVoter::VIEW]));self::assertSame(1,$v->vote($t,$o,[SalesOrderVoter::EDIT]));}
- public function testAdminCanDeleteNewOrder():void{$a=new User('admin@example.test','Admin');$a->setRoles(['ROLE_ADMIN']);$o=new SalesOrder(new User('owner@example.test','Owner'),30);$t=new UsernamePasswordToken($a,'main',$a->getRoles());self::assertSame(1,(new SalesOrderVoter())->vote($t,$o,[SalesOrderVoter::DELETE]));}
- public function testDisabledUserIsDenied():void{$u=new User('disabled@example.test','Disabled');$u->setRoles(['ROLE_SALES'])->setActive(false);$o=new SalesOrder($u,10);$t=new UsernamePasswordToken($u,'main',$u->getRoles());self::assertSame(-1,(new SalesOrderVoter())->vote($t,$o,[SalesOrderVoter::VIEW]));}
+ private function token(User $u):UsernamePasswordToken{return new UsernamePasswordToken($u,'main',$u->getRoles());}
+ public function testOwnerUserCanViewButCannotEdit():void{$u=new User('user@example.test','User');$u->setRoles(['ROLE_USER']);$o=new SalesOrder($u,20);$v=new SalesOrderVoter();self::assertSame(1,$v->vote($this->token($u),$o,[SalesOrderVoter::VIEW]));self::assertSame(-1,$v->vote($this->token($u),$o,[SalesOrderVoter::EDIT]));}
+ public function testSalesCanViewOtherOrdersAndEditOwn():void{$s=new User('sales@example.test','Sales');$s->setRoles(['ROLE_SALES']);$owner=new User('owner@example.test','Owner');$own=new SalesOrder($s,20);$other=new SalesOrder($owner,30);$v=new SalesOrderVoter();self::assertSame(1,$v->vote($this->token($s),$own,[SalesOrderVoter::EDIT]));self::assertSame(1,$v->vote($this->token($s),$other,[SalesOrderVoter::VIEW]));}
+ public function testManagerCanChangeStatusAndDeleteOnlyNewOrder():void{$m=new User('manager@example.test','Manager');$m->setRoles(['ROLE_MANAGER']);$new=new SalesOrder(new User('owner@example.test','Owner'),30);$paid=new SalesOrder(new User('owner2@example.test','Owner 2'),30,'paid');$v=new SalesOrderVoter();self::assertSame(1,$v->vote($this->token($m),$new,[SalesOrderVoter::CHANGE_STATUS]));self::assertSame(1,$v->vote($this->token($m),$new,[SalesOrderVoter::DELETE]));self::assertSame(-1,$v->vote($this->token($m),$paid,[SalesOrderVoter::DELETE]));}
+ public function testAdminHasAllOrderPermissions():void{$a=new User('admin@example.test','Admin');$a->setRoles(['ROLE_ADMIN']);$o=new SalesOrder(new User('owner@example.test','Owner'),40);$v=new SalesOrderVoter();foreach([SalesOrderVoter::VIEW,SalesOrderVoter::EDIT,SalesOrderVoter::CHANGE_STATUS,SalesOrderVoter::DELETE] as $permission)self::assertSame(1,$v->vote($this->token($a),$o,[$permission]));}
+ public function testGuestAndDisabledUserAreDenied():void{$token=$this->createMock(TokenInterface::class);$token->method('getUser')->willReturn(null);$o=new SalesOrder(new User('owner@example.test','Owner'),10);self::assertSame(-1,(new SalesOrderVoter())->vote($token,$o,[SalesOrderVoter::VIEW]));$u=new User('disabled@example.test','Disabled');$u->setRoles(['ROLE_SALES'])->setActive(false);self::assertSame(-1,(new SalesOrderVoter())->vote($this->token($u),new SalesOrder($u,10),[SalesOrderVoter::VIEW]));}
 }
