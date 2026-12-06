@@ -4,6 +4,7 @@ namespace App\Controller;
 use App\Dto\CreateCustomerInput;
 use App\Dto\CreateOrderInput;
 use App\Dto\UpdateOrderStatusInput;
+use App\Dto\UpdateCustomerInput;
 use App\Entity\Product;
 use App\Entity\SalesOrder;
 use App\Entity\User;
@@ -25,7 +26,7 @@ final class ApiController extends AbstractFOSRestController {
  #[Route('/customers',methods:['GET'],name:'api_customers')] #[OA\Get(summary:'Список клиентов',tags:['Customers'])]
  public function customers(Request $r):JsonResponse {
   [$p,$l]=$this->pageLimit($r);if($p instanceof JsonResponse)return $p;
-  $q=$this->em->getRepository(User::class)->createQueryBuilder('u')->orderBy('u.id','ASC');
+  $q=$this->em->getRepository(User::class)->createQueryBuilder('u');$sort=(string)$r->query->get('sort','id_asc');$allowed=['id_asc'=>['u.id','ASC'],'id_desc'=>['u.id','DESC'],'name_asc'=>['u.fullName','ASC'],'name_desc'=>['u.fullName','DESC']];if(!isset($allowed[$sort]))return $this->error(400,'Bad Request','Недопустимый sort.');$q->orderBy($allowed[$sort][0],$allowed[$sort][1]);
   if($s=trim((string)$r->query->get('search','')))$q->andWhere('LOWER(u.fullName) LIKE :s OR LOWER(u.email) LIKE :s')->setParameter('s','%'.mb_strtolower($s).'%');
   $total=(int)(clone $q)->select('COUNT(u.id)')->getQuery()->getSingleScalarResult();
   return $this->listJson($q->setFirstResult(($p[0]-1)*$p[1])->setMaxResults($p[1])->getQuery()->getResult(),'api:customer',$p[0],$p[1],$total);
@@ -38,9 +39,19 @@ final class ApiController extends AbstractFOSRestController {
   if($this->em->getRepository(User::class)->findOneBy(['email'=>$email]))return $this->error(409,'Conflict','Email уже зарегистрирован.');
   $u=new User($email,$d->fullName);$u->setPassword($this->hasher->hashPassword($u,$d->password));$this->em->persist($u);$this->em->flush();return $this->one(User::class,(int)$u->getId(),'api:customer',201);
  }
+ #[Route('/customers/{id}',requirements:['id'=>'\\d+'],methods:['PATCH'],name:'api_customer_update')]
+ #[OA\Patch(summary:'Изменить данные клиента',tags:['Customers'],requestBody:new OA\RequestBody(required:true,content:new OA\JsonContent(ref:new Model(type:UpdateCustomerInput::class))))]
+ public function updateCustomer(int $id,Request $r):JsonResponse {
+  $d=$this->dto($r,UpdateCustomerInput::class);if($d instanceof JsonResponse)return $d;
+  $u=$this->em->getRepository(User::class)->find($id);if(!$u)return $this->error(404,'Not Found','Клиент не найден.');
+  if($d->email===null&&$d->fullName===null)return $this->error(422,'Unprocessable Content','Передайте email и/или fullName.');
+  if($d->email!==null){$email=mb_strtolower(trim($d->email));$existing=$this->em->getRepository(User::class)->findOneBy(['email'=>$email]);if($existing&&$existing->getId()!==$id)return $this->error(409,'Conflict','Email уже используется.');$u->setEmail($email);}
+  if($d->fullName!==null){if(trim($d->fullName)==='')return $this->error(422,'Unprocessable Content','Имя не может быть пустым.');$u->setFullName($d->fullName);}
+  $this->em->flush();return $this->one(User::class,$id,'api:customer');
+ }
  #[Route('/orders',methods:['GET'],name:'api_orders')] #[OA\Get(summary:'Список заказов',tags:['Orders'])]
  public function orders(Request $r):JsonResponse {
-  [$p,$l]=$this->pageLimit($r);if($p instanceof JsonResponse)return $p;$q=$this->em->getRepository(SalesOrder::class)->createQueryBuilder('o')->orderBy('o.createdAt','DESC');
+  [$p,$l]=$this->pageLimit($r);if($p instanceof JsonResponse)return $p;$q=$this->em->getRepository(SalesOrder::class)->createQueryBuilder('o');$sort=(string)$r->query->get('sort','created_desc');$allowed=['created_asc'=>['o.createdAt','ASC'],'created_desc'=>['o.createdAt','DESC'],'amount_asc'=>['o.amountCoins','ASC'],'amount_desc'=>['o.amountCoins','DESC']];if(!isset($allowed[$sort]))return $this->error(400,'Bad Request','Недопустимый sort.');$q->orderBy($allowed[$sort][0],$allowed[$sort][1]);
   $s=(string)$r->query->get('status','');if($s!==''){if(!in_array($s,SalesOrder::STATUSES,true))return $this->error(400,'Bad Request','Неизвестный status.');$q->andWhere('o.status=:s')->setParameter('s',$s);}
   $total=(int)(clone $q)->select('COUNT(o.id)')->getQuery()->getSingleScalarResult();return $this->listJson($q->setFirstResult(($p[0]-1)*$p[1])->setMaxResults($p[1])->getQuery()->getResult(),'api:order',$p[0],$p[1],$total);
  }
@@ -58,7 +69,7 @@ final class ApiController extends AbstractFOSRestController {
  }
  #[Route('/products',methods:['GET'],name:'api_products')] #[OA\Get(summary:'Каталог продуктов',tags:['Products'])]
  public function products(Request $r):Response {
-  [$p,$l]=$this->pageLimit($r);if($p instanceof JsonResponse)return $p;$q=$this->em->getRepository(Product::class)->createQueryBuilder('p')->andWhere('p.active=true')->orderBy('p.name','ASC');
+  [$p,$l]=$this->pageLimit($r);if($p instanceof JsonResponse)return $p;$q=$this->em->getRepository(Product::class)->createQueryBuilder('p')->andWhere('p.active=true');$sort=(string)$r->query->get('sort','name_asc');$allowed=['name_asc'=>['p.name','ASC'],'name_desc'=>['p.name','DESC'],'price_asc'=>['p.priceCoins','ASC'],'price_desc'=>['p.priceCoins','DESC']];if(!isset($allowed[$sort]))return $this->error(400,'Bad Request','Недопустимый sort.');$q->orderBy($allowed[$sort][0],$allowed[$sort][1]);
   if($s=trim((string)$r->query->get('search','')))$q->andWhere('LOWER(p.name) LIKE :s')->setParameter('s','%'.mb_strtolower($s).'%');
   $total=(int)(clone $q)->select('COUNT(p.id)')->getQuery()->getSingleScalarResult();$items=$q->setFirstResult(($p[0]-1)*$p[1])->setMaxResults($p[1])->getQuery()->getResult();
   $data=json_decode($this->serializer->serialize($items,'json',['groups'=>['api:product']]),true,512,JSON_THROW_ON_ERROR);

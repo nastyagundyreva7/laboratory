@@ -9,8 +9,8 @@
 - serialization groups для клиентов, заказов и продуктов (пароль и роли не выдаются);
 - единый JSON-формат ошибок без stack trace;
 - защита API ролью ROLE_SALES;
-- пагинация page/limit, поиск search, фильтр status;
-- 16 функциональных сценариев доступа и негативных запросов.
+- пагинация page/limit, поиск search, фильтр status, сортировка sort;
+- 17 функциональных сценариев доступа и негативных запросов.
 
 ## API
 | Метод | Endpoint | Назначение |
@@ -18,6 +18,7 @@
 | GET | /api/customers | Список клиентов |
 | GET | /api/customers/{id} | Клиент |
 | POST | /api/customers | Создать клиента |
+| PATCH | /api/customers/{id} | Изменить клиента |
 | GET | /api/orders | Список заказов |
 | GET | /api/orders/{id} | Заказ |
 | POST | /api/orders | Создать заказ |
@@ -26,6 +27,11 @@
 | GET | /api/products/{id} | Продукт |
 
 Списки имеют формат `data` + `meta` (page, limit, total); limit ограничен 1–100. Для создания клиента обязательны email, fullName и password (не менее 10 символов). Для заказа — customerId и amountCoins.
+
+Допустимые значения sort:
+- customers: id_asc, id_desc, name_asc, name_desc;
+- orders: created_asc, created_desc, amount_asc, amount_desc;
+- products: name_asc, name_desc, price_asc, price_desc.
 
 ## Запуск
 1. Скопируйте `.env.example` в `.env.local`, настройте DATABASE_URL и APP_SECRET.
