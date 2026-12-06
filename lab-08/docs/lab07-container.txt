@@ -1,0 +1,12 @@
+Лабораторная работа №7 — проверка контейнера Symfony
+
+Выполнить после composer install:
+php bin/console debug:container
+php bin/console debug:container PricingService
+
+Ожидаемые признаки:
+- PricingService зарегистрирован в контейнере;
+- политики скидок подключены через app.discount_policy;
+- параметр business.max_discount равен 30.
+
+Фактический вывод команд в текущей среде не получен. Перед сдачей замените этот текст реальным выводом локального запуска.

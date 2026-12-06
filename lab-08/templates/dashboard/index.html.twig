@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}BizFlow — Dashboard{% endblock %}
+{% block body %}
+<main class="container">
+  <h1>Панель управления BizFlow</h1>
+  <section aria-label="Показатели заказов">
+    <p>Всего заказов: <strong>{{ summary.orders }}</strong></p>
+    <p>Завершено: <strong>{{ summary.completed }}</strong></p>
+    <p>Сумма заказов: <strong>{{ summary.total_coins }}</strong> монет</p>
+  </section>
+  <p><a href="{{ path('app_orders') }}">Перейти к заказам</a></p>
+</main>
+{% endblock %}

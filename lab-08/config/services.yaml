@@ -1,0 +1,25 @@
+parameters:
+  business.max_discount: 30
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude: '../src/{DependencyInjection,Entity,Kernel.php}'
+
+  App\Service\PricingService:
+    arguments:
+      $policies: !tagged_iterator app.discount_policy
+      $maxDiscount: '%business.max_discount%'
+
+  App\Service\Discount\RegularDiscountPolicy:
+    tags: ['app.discount_policy']
+
+  App\Service\Discount\VolumeDiscountPolicy:
+    tags: ['app.discount_policy']
+
+  App\Service\Discount\VipCustomerDiscountPolicy:
+    tags: ['app.discount_policy']
