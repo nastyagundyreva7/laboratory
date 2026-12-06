@@ -6,18 +6,20 @@ services:
     autowire: true
     autoconfigure: true
 
-  App\\:
+  App\:
     resource: '../src/'
     exclude: '../src/{DependencyInjection,Entity,Kernel.php}'
 
-  App\\Service\\PricingService:
+  App\Service\PricingService:
     arguments:
       $policies: !tagged_iterator app.discount_policy
       $maxDiscount: '%business.max_discount%'
 
-  App\\Service\\Discount\\RegularDiscountPolicy:
+  App\Service\Discount\RegularDiscountPolicy:
     tags: ['app.discount_policy']
-  App\\Service\\Discount\\VolumeDiscountPolicy:
+
+  App\Service\Discount\VolumeDiscountPolicy:
     tags: ['app.discount_policy']
-  App\\Service\\Discount\\VipCustomerDiscountPolicy:
+
+  App\Service\Discount\VipCustomerDiscountPolicy:
     tags: ['app.discount_policy']
