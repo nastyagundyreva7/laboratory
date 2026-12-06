@@ -20,7 +20,7 @@ class User implements UserInterface,PasswordAuthenticatedUserInterface {
  public function getPassword():string{return $this->password;} public function setPassword(string $v):self{$this->password=$v;return $this;}
  public function getRoles():array{$r=$this->roles;$r[]='ROLE_USER';return array_values(array_unique($r));}
  public function setRoles(array $r):self{$allowed=['ROLE_USER','ROLE_SALES','ROLE_MANAGER','ROLE_ADMIN'];foreach($r as $v)if(!in_array($v,$allowed,true))throw new \InvalidArgumentException('Unknown role');$this->roles=array_values(array_unique($r));return $this;}
- public function getFullName():string{return $this->fullName;} public function setFullName(string $v):self{$v=trim($v);if($v==='')throw new \\InvalidArgumentException('Name is required');$this->fullName=$v;return $this;} public function setEmail(string $v):self{$this->email=mb_strtolower(trim($v));return $this;} public function isActive():bool{return $this->active;}
+ public function getFullName():string{return $this->fullName;} public function setFullName(string $v):self{$v=trim($v);if($v==='')throw new \InvalidArgumentException('Name is required');$this->fullName=$v;return $this;} public function setEmail(string $v):self{$this->email=mb_strtolower(trim($v));return $this;} public function isActive():bool{return $this->active;}
  public function setActive(bool $v):self{$this->active=$v;return $this;} public function getCreatedAt():\DateTimeImmutable{return $this->createdAt;}
  public function eraseCredentials():void{}
 }
