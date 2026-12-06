@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
-namespace App\\EventSubscriber;
-use Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;
-use Symfony\\Component\\HttpFoundation\\JsonResponse;
-use Symfony\\Component\\HttpKernel\\Event\\ExceptionEvent;
-use Symfony\\Component\\HttpKernel\\Exception\\HttpExceptionInterface;
-use Symfony\\Component\\HttpKernel\\KernelEvents;
+namespace App\EventSubscriber;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Event\ExceptionEvent;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\KernelEvents;
 final class ApiExceptionSubscriber implements EventSubscriberInterface {
  public static function getSubscribedEvents():array{return [KernelEvents::EXCEPTION=>['onException',10]];}
  public function onException(ExceptionEvent $event):void {

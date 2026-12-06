@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
-namespace App\\Tests\\Functional;
-use Symfony\\Bundle\\FrameworkBundle\\Test\\WebTestCase;
+namespace App\Tests\Functional;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 final class ApiTest extends WebTestCase {
  private function denied(string $method,string $uri,string $body='{}'):void {
   $c=static::createClient();$c->request($method,$uri,server:['CONTENT_TYPE'=>'application/json','HTTP_ACCEPT'=>'application/json'],content:$body);
