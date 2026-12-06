@@ -1,0 +1,25 @@
+security:
+  password_hashers:
+    App\Entity\User: auto
+  providers:
+    app_user_provider:
+      entity: { class: App\Entity\User, property: email }
+  role_hierarchy:
+    ROLE_ADMIN: [ROLE_MANAGER]
+    ROLE_MANAGER: [ROLE_SALES]
+    ROLE_SALES: [ROLE_USER]
+  firewalls:
+    dev: { pattern: ^/(_profiler|_wdt|css|images|js)/, security: false }
+    main:
+      lazy: true
+      provider: app_user_provider
+      user_checker: App\Security\UserChecker
+      custom_authenticator: App\Security\LoginFormAuthenticator
+      logout: { path: app_logout, target: app_login }
+      remember_me: { secret: '%kernel.secret%', lifetime: 604800, path: / }
+  access_control:
+    - { path: ^/login$, roles: PUBLIC_ACCESS }
+    - { path: ^/register$, roles: PUBLIC_ACCESS }
+    - { path: ^/profile, roles: ROLE_USER }
+    - { path: ^/orders, roles: ROLE_USER }
+    - { path: ^/admin, roles: ROLE_ADMIN }
